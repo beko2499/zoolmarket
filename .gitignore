@@ -1,0 +1,72 @@
+# ===== Node.js =====
+node_modules/
+npm-debug.log*
+
+# ===== Environment & Secrets =====
+.env
+*.env.local
+firebase-service-account.json
+
+# ===== Uploads =====
+uploads/
+
+# ===== Flutter / Dart =====
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/devtools_options.yaml
+
+# ===== iOS =====
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/App.framework
+
+# ===== Android =====
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/*.jks
+**/*.keystore
+
+# ===== IDE =====
+**/.idea/
+**/.vscode/
+*.iml
+*.swp
+*.swo
+
+# ===== macOS =====
+.DS_Store
+
+# ===== Windows =====
+Thumbs.db
+
+# ===== Admin build =====
+zoul_admin/dist/
+
+# ===== Firebase =====
+.firebase/
+firebase-debug.log
+
+# ===== WhatsApp =====
+.wwebjs_auth/
+.wwebjs_cache/
+
+# ===== Temp & Build artifacts =====
+ipa_temp/
+*.ipa
+*.apk
+zoul_landing/assets/zoul-market.apk
+
+# ===== Misc =====
+test_auth.json
+upload.ps1
+fix_phone_db.js

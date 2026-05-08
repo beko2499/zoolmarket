@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // السماح بالقراءة والكتابة للجميع (للتطوير فقط)
+    // في الإنتاج يجب تقييد هذا
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

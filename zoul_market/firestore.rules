@@ -1,0 +1,163 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    // Admin check - allows generic admin email or role check if added later
+    function isAdmin() {
+      return request.auth.token.email == 'admin@zoulmarket.com' || 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isOwner(userId);
+      // Allow owner to update, OR Admin to update (for approvals)
+      // OR any authenticated user to update merchantInfo.rating and merchantInfo.ratingCount only
+      allow update: if isAuthenticated() && (
+        isOwner(userId) || 
+        isAdmin() ||
+        // السماح لأي مستخدم بتحديث التقييم فقط
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['merchantInfo']) &&
+         resource.data.merchantInfo != null &&
+         request.resource.data.merchantInfo.diff(resource.data.merchantInfo).affectedKeys().hasOnly(['rating', 'ratingCount']))
+      );
+      // Admin can delete users if needed
+      allow delete: if isAdmin();
+    }
+    
+    // Products collection
+    match /products/{productId} {
+      allow read: if true; // Public read
+      allow create: if isAuthenticated() && getUserRole() == 'merchant';
+      allow update, delete: if isAuthenticated() && 
+        (request.auth.uid == resource.data.merchantId || isAdmin());
+    }
+    
+    // Orders collection
+    match /orders/{orderId} {
+      // أي مستخدم مسجل يمكنه قراءة الطلبات
+      allow read: if isAuthenticated();
+      
+      allow create: if isAuthenticated();
+      
+      allow update: if isAuthenticated() && (
+        isAdmin() || // Admin can update anything
+        // User can update their own orders (limited fields)
+        (request.auth.uid == resource.data.userId && 
+         request.resource.data.status == resource.data.status) ||
+        
+        // User can update status to paid (after payment)
+        (request.auth.uid == resource.data.userId &&
+         resource.data.status == 'pending' &&
+         request.resource.data.status == 'paid') ||
+        
+        // User can update delivery info
+        (request.auth.uid == resource.data.userId &&
+         resource.data.status in ['paid', 'pickup']) ||
+        
+        // User can update status to delivered (when receiving from courier)
+        (request.auth.uid == resource.data.userId &&
+         resource.data.status == 'delivering' &&
+         request.resource.data.status == 'delivered') ||
+        
+        // Merchant can update status to pickup/ready/delivering/delivered
+        (request.auth.uid == resource.data.merchantId &&
+         request.resource.data.status in ['pickup', 'ready', 'delivering', 'delivered']) ||
+        
+        // Merchant can mark order as prepared (isPrepared)
+        (request.auth.uid == resource.data.merchantId &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isPrepared'])) ||
+        
+        // Courier can update status to delivering/delivered
+        (request.auth.uid == resource.data.courierId &&
+         request.resource.data.status in ['delivering', 'delivered']) ||
+        
+        // Courier can be assigned
+        (resource.data.courierId == null && 
+         request.resource.data.courierId == request.auth.uid)
+      );
+      
+      // Courier Negotiation subcollection - رسائل تفاوض المناديب
+      match /courierNegotiation/{messageId} {
+        allow read, write: if isAuthenticated();
+      }
+    }
+    
+    // Chats collection
+    match /chats/{chatId} {
+      // أي مستخدم مسجل يمكنه الوصول للمحادثات
+      allow read, write: if isAuthenticated();
+      
+      // Messages subcollection
+      match /messages/{messageId} {
+        allow read, write: if isAuthenticated();
+      }
+    }
+    
+    // Categories collection
+    match /categories/{categoryId} {
+      allow read: if true; // Public read
+      allow write: if isAdmin(); // Admin only
+    }
+    
+    // Wallet transactions
+    match /walletTransactions/{transactionId} {
+      allow read: if isAuthenticated() && 
+        (request.auth.uid == resource.data.userId || isAdmin());
+      allow create: if isAuthenticated() && 
+        (request.auth.uid == request.resource.data.userId || isAdmin());
+    }
+    
+    // Wallets collection - للمحافظ
+    match /wallets/{userId} {
+      // المستخدم يمكنه قراءة محفظته فقط أو الأدمن
+      allow read: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      
+      // إنشاء محفظة خاصة بالمستخدم
+      allow create: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      
+      // السماح بالتحديث للمستخدم (للخصم) أو لأي مستخدم مسجل (لدفع المندوب) أو الأدمن (للشحن)
+      allow update: if isAuthenticated();
+    }
+    
+    // Transactions collection - سجلات المعاملات
+    match /transactions/{transactionId} {
+      // المستخدم يمكنه قراءة معاملاته فقط أو الأدمن
+      allow read: if isAuthenticated() && 
+        (request.auth.uid == resource.data.userId || isAdmin());
+      
+      // أي مستخدم مسجل يمكنه إنشاء معاملة
+      allow create: if isAuthenticated();
+    }
+    
+    // Merchant Ratings collection - تقييمات التجار
+    match /merchant_ratings/{ratingId} {
+      // أي مستخدم مسجل يمكنه قراءة التقييمات
+      allow read: if isAuthenticated();
+      
+      // المستخدم يمكنه إنشاء أو تحديث تقييمه فقط
+      allow create: if isAuthenticated() && 
+        request.auth.uid == request.resource.data.userId;
+      
+      allow update: if isAuthenticated() && 
+        request.auth.uid == resource.data.userId;
+      
+      // لا يمكن حذف التقييمات إلا من الأدمن
+      allow delete: if isAdmin();
+    }
+  }
+}

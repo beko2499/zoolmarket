@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زول ماركت - تسوق بذكاء، وصّل بسرعة</title>
+    <meta name="description" content="زول ماركت - تطبيق التسوق الأول في السودان. تسوق من أفضل المتاجر، فاوض على سعرك، واستلم طلبك لأي مكان.">
+    <meta name="keywords" content="زول ماركت, تسوق, السودان, توصيل, Zool Market">
+    <link rel="icon" href="assets/app_icon.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="nav-logo">
+                <img src="assets/logo.png" alt="زول ماركت" class="nav-logo-img">
+                <span>زول ماركت</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#screenshots">صور التطبيق</a></li>
+                <li><a href="#feedback">رأيك يهمنا</a></li>
+            </ul>
+            <a href="assets/zoul-market.apk" download class="nav-download-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                تحميل التطبيق
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#features">المميزات</a></li>
+            <li><a href="#screenshots">صور التطبيق</a></li>
+            <li><a href="#feedback">رأيك يهمنا</a></li>
+            <li>
+                <a href="assets/zoul-market.apk" download class="mobile-download-btn">تحميل التطبيق</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    نسخة تجريبية - جربها الآن!
+                </div>
+                <h1 class="hero-title">
+                    كل اللي تحتاجه...
+                    <span class="hero-title-highlight">في تطبيق واحد</span>
+                </h1>
+                <p class="hero-description">
+                    تسوّق من أفضل المتاجر، فاوض على سعرك، وخلّي التوصيل علينا.
+                    <strong>زول ماركت</strong> — سوقك الذكي في جيبك!
+                </p>
+                <div class="hero-actions">
+                    <a href="assets/zoul-market.apk" download class="btn btn-primary btn-lg" id="heroDownloadBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        حمّل التطبيق الآن
+                        <span class="btn-badge">APK</span>
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-lg">
+                        اعرف أكثر
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="52">0</span>
+                        <span class="stat-unit">MB</span>
+                        <span class="stat-label">حجم التطبيق</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="4">0</span>
+                        <span class="stat-unit">⭐</span>
+                        <span class="stat-label">تقييم المختبرين</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="100">0</span>
+                        <span class="stat-unit">%</span>
+                        <span class="stat-label">مجاني</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-wrapper">
+                    <div class="phone-glow"></div>
+                    <img src="assets/phone_mockup.png" alt="زول ماركت - واجهة التطبيق" class="phone-img phone-main">
+                    <img src="assets/phone_mockup_2.png" alt="زول ماركت - سلة المشتريات" class="phone-img phone-secondary">
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L0,120Z" fill="var(--bg-primary)"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">ليش زول ماركت؟</span>
+                <h2 class="section-title">مميزات تخليك ما تستغني عنه</h2>
+                <p class="section-description">كل ما تحتاجه للتسوق الذكي في مكان واحد</p>
+            </div>
+            <div class="scroll-container">
+                <div class="features-grid">
+                    <div class="feature-card" data-aos="fade-up">
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+                        </div>
+                        <h3>تسوّق من كل المتاجر</h3>
+                        <p>استعرض آلاف المنتجات من مختلف المتاجر والبائعين في مكان واحد. تصفح الأقسام، قارن الأسعار، واختار المنتج اللي يناسبك بكل سهولة وسرعة.</p>
+                    </div>
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-icon icon-negotiate">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                        </div>
+                        <h3>فاوض على كل شي!</h3>
+                        <p>مش بس سعر المنتج — تقدر تفاوض على <strong>سعر المنتج</strong> مباشرة مع البائع، وكمان تفاوض على <strong>سعر التوصيل</strong> مع المندوب! خلّي كل صفقة في صالحك.</p>
+                    </div>
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-icon icon-delivery">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        </div>
+                        <h3>توصيل طلبات المتاجر</h3>
+                        <p>اطلب أي منتج من أي متجر في التطبيق ومندوبنا يوصّله لباب بيتك. تتبّع طلبك لحظة بلحظة من المتجر لحد ما يوصلك.</p>
+                    </div>
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-icon icon-shipment">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                        </div>
+                        <h3>📦 إرسالية — وصّل أي حاجة!</h3>
+                        <p>محتاج توصّل حاجة مش موجودة في المتاجر؟ ميزة <strong>الإرسالية</strong> تخليك ترسل أو تستلم أي شي من أي مكان لحد باب بيتك — وثائق، أغراض شخصية، أي حاجة!</p>
+                    </div>
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="feature-icon icon-store">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        </div>
+                        <h3>افتح متجرك مجاناً</h3>
+                        <p>عندك منتجات أو خدمات؟ سجّل كتاجر وافتح متجرك الإلكتروني في دقائق. أضف منتجاتك، حدد أسعارك، واستقبل طلبات من آلاف العملاء — مجاناً بالكامل!</p>
+                    </div>
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                        <div class="feature-icon icon-wallet">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        </div>
+                        <h3>محفظة ذكية</h3>
+                        <p>أدِر أموالك بسهولة مع المحفظة الإلكترونية المدمجة. اشحن رصيدك، ادفع لمشترياتك، واستلم أرباحك كتاجر — كل شي من مكان واحد وبأمان تام.</p>
+                    </div>
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="600">
+                        <div class="feature-icon icon-promo">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+                        </div>
+                        <h3>عروض وكوبونات خصم</h3>
+                        <p>استخدم أكواد الخصم الترويجية ووفّر في كل طلب! عروض حصرية وخصومات مستمرة على مختلف الأقسام والمتاجر — تابعنا عشان ما يفوتك شي.</p>
+                    </div>
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="700">
+                        <div class="feature-icon icon-chat">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                        </div>
+                        <h3>محادثة مباشرة</h3>
+                        <p>تواصل مباشرة مع البائع أو المندوب عبر الشات المدمج. استفسر عن المنتجات، تابع حالة طلبك، أو فاوض — كل شي في محادثة واحدة.</p>
+                    </div>
+                </div>
+                <div class="scroll-hint">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                    اسحب لرؤية المزيد
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Section -->
+    <section class="screenshots" id="screenshots">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">شوف بنفسك</span>
+                <h2 class="section-title">صور من داخل التطبيق</h2>
+                <p class="section-description">واجهة بسيطة وأنيقة مصممة خصيصاً لتجربة تسوق ممتعة</p>
+            </div>
+            <div class="scroll-container">
+                <div class="screenshots-carousel">
+                    <div class="screenshot-card">
+                        <img src="assets/screen_product.png" alt="تفاصيل المنتج" loading="lazy">
+                        <div class="screenshot-label">تفاصيل المنتج</div>
+                    </div>
+                    <div class="screenshot-card">
+                        <img src="assets/screen_store.png" alt="المتجر" loading="lazy">
+                        <div class="screenshot-label">واجهة المتجر</div>
+                    </div>
+                    <div class="screenshot-card">
+                        <img src="assets/screen_dashboard.png" alt="داش بورد التاجر" loading="lazy">
+                        <div class="screenshot-label">لوحة تحكم التاجر</div>
+                    </div>
+                    <div class="screenshot-card">
+                        <img src="assets/screen_wallet.png" alt="المحفظة" loading="lazy">
+                        <div class="screenshot-label">المحفظة الذكية</div>
+                    </div>
+                </div>
+                <div class="scroll-hint">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                    اسحب لرؤية المزيد
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Install Section -->
+    <section class="install-guide" id="install">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">خطوات بسيطة</span>
+                <h2 class="section-title">كيف تثبّت التطبيق؟</h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>حمّل ملف APK</h3>
+                        <p>اضغط على زر التحميل وانتظر لحين اكتمال التنزيل</p>
+                    </div>
+                </div>
+                <div class="step-connector">
+                    <svg width="40" height="24" viewBox="0 0 40 24"><path d="M0,12 L35,12" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4,4"/><polygon points="35,6 40,12 35,18" fill="var(--accent)"/></svg>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>اسمح بالتثبيت</h3>
+                        <p>افتح الإعدادات واسمح بتثبيت التطبيقات من مصادر غير معروفة</p>
+                    </div>
+                </div>
+                <div class="step-connector">
+                    <svg width="40" height="24" viewBox="0 0 40 24"><path d="M0,12 L35,12" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4,4"/><polygon points="35,6 40,12 35,18" fill="var(--accent)"/></svg>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>ثبّت وافتح</h3>
+                        <p>اضغط على ملف APK وتابع التثبيت — وابدأ استكشاف زول ماركت!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Download Section -->
+    <section class="cta-section">
+        <div class="cta-bg-glow"></div>
+        <div class="container">
+            <div class="cta-content">
+                <h2>جاهز تجرب؟</h2>
+                <p>حمّل التطبيق الآن وكن من أوائل المختبرين — رأيك يصنع الفرق!</p>
+                <a href="assets/zoul-market.apk" download class="btn btn-primary btn-lg btn-glow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    تحميل زول ماركت
+                    <span class="btn-badge">52 MB</span>
+                </a>
+                <p class="cta-note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    آمن تماماً — بدون فيروسات أو إعلانات
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback-section" id="feedback">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">ساعدنا نتحسن</span>
+                <h2 class="section-title">رأيك يهمنا جداً!</h2>
+                <p class="section-description">جربت التطبيق؟ شاركنا ملاحظاتك وساعدنا نصنع أفضل تجربة تسوق</p>
+            </div>
+            <form class="feedback-form" id="feedbackForm">
+                <div class="form-group">
+                    <label for="name">اسمك (اختياري)</label>
+                    <input type="text" id="name" name="name" placeholder="اسمك أو لقبك">
+                </div>
+                <div class="form-group">
+                    <label for="rating">تقييمك العام</label>
+                    <div class="star-rating" id="starRating">
+                        <button type="button" class="star" data-value="1">★</button>
+                        <button type="button" class="star" data-value="2">★</button>
+                        <button type="button" class="star" data-value="3">★</button>
+                        <button type="button" class="star" data-value="4">★</button>
+                        <button type="button" class="star" data-value="5">★</button>
+                    </div>
+                    <input type="hidden" id="rating" name="rating" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="usability">هل التطبيق سهل الاستخدام؟</label>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="usability" value="very_easy">
+                            <span class="radio-content">😍<br>سهل جداً</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="usability" value="easy">
+                            <span class="radio-content">😊<br>سهل</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="usability" value="medium">
+                            <span class="radio-content">😐<br>متوسط</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="usability" value="hard">
+                            <span class="radio-content">😕<br>صعب</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="liked">إيش أكثر شي عجبك؟</label>
+                    <textarea id="liked" name="liked" rows="3" placeholder="مثلاً: التصميم، سرعة التطبيق، المنتجات..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="issues">هل واجهت مشاكل؟</label>
+                    <textarea id="issues" name="issues" rows="3" placeholder="اذكر أي مشكلة واجهتك لنقدر نحلها..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="suggestions">اقتراحات للتحسين</label>
+                    <textarea id="suggestions" name="suggestions" rows="3" placeholder="إيش تتمنى نضيفه أو نغيره؟"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="wouldUse">هل تستخدمه لو نزل رسمياً؟</label>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="wouldUse" value="definitely">
+                            <span class="radio-content">🔥<br>أكيد!</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="wouldUse" value="probably">
+                            <span class="radio-content">👍<br>غالباً</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="wouldUse" value="maybe">
+                            <span class="radio-content">🤔<br>ممكن</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="wouldUse" value="no">
+                            <span class="radio-content">👎<br>لا</span>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-full" id="submitFeedback">
+                    إرسال الملاحظات
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </form>
+            <div class="feedback-success" id="feedbackSuccess" style="display:none;">
+                <div class="success-icon">✅</div>
+                <h3>شكراً لك!</h3>
+                <p>ملاحظاتك وصلت وراح تساعدنا نطور التطبيق بشكل أفضل 💪</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="assets/logo.png" alt="زول ماركت" class="footer-logo">
+                    <p>زول ماركت — سوقك الذكي في جيبك</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <a href="#features">المميزات</a>
+                    <a href="#screenshots">صور التطبيق</a>
+                    <a href="#install">طريقة التثبيت</a>
+                    <a href="#feedback">رأيك يهمنا</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>تواصل معنا</h4>
+                    <a href="mailto:contact@zoolmarket.com">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        contact@zoolmarket.com
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 زول ماركت. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Download Toast -->
+    <div class="download-toast" id="downloadToast">
+        <div class="toast-icon">📥</div>
+        <div class="toast-text">
+            <strong>جاري التحميل...</strong>
+            <span>ملف APK بحجم 52 MB</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

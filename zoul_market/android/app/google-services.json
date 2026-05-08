@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "529383371574",
+    "project_id": "zoul-market-sd-c8370",
+    "storage_bucket": "zoul-market-sd-c8370.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:529383371574:android:47c3f970f8bc7b960ff997",
+        "android_client_info": {
+          "package_name": "com.zoul.zoul_courier"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCO8IiJDXaEFZrD0vAn0l_ZkmLmWVUYG9Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:529383371574:android:34f3cc66d2d5252a0ff997",
+        "android_client_info": {
+          "package_name": "com.zoulmarket.zoul_market"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCO8IiJDXaEFZrD0vAn0l_ZkmLmWVUYG9Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,77 @@
+name: zoul_market
+description: "تطبيق زول ماركت - سوق إلكتروني متكامل"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP (API communication)
+  http: ^1.2.0
+  
+  # State Management
+  provider: ^6.1.2
+  
+  # Navigation
+  go_router: ^14.8.1
+  
+  # UI Components
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  shimmer: ^3.0.0
+  flutter_animate: ^4.5.2
+  cached_network_image: ^3.4.1
+  carousel_slider: ^5.0.0
+  badges: ^3.1.2
+  font_awesome_flutter: ^10.8.0
+  
+  # Image Upload
+  image_picker: ^1.1.2
+  
+  # Barcode/QR
+  mobile_scanner: ^7.2.0
+  qr_flutter: ^4.1.0
+  
+  # Location
+  geolocator: ^13.0.3
+  geocoding: ^3.0.0
+  
+  # Utils
+  url_launcher: ^6.3.2
+  intl: ^0.20.2
+  uuid: ^4.5.1
+  shared_preferences: ^2.5.3
+  connectivity_plus: ^6.1.4
+  
+  # Firebase (FCM Push Notifications)
+  firebase_core: ^3.12.1
+  firebase_messaging: ^15.2.5
+  flutter_local_notifications: ^18.0.1
+  
+  # Video Player
+  video_player: ^2.8.2
+  google_maps_flutter: ^2.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/images/categories/
+    - assets/icons/
+    - assets/vid/
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_icon.png"

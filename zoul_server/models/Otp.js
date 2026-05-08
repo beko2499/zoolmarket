@@ -1,0 +1,15 @@
+const mongoose = require('mongoose');
+
+const otpSchema = new mongoose.Schema({
+    phone: { type: String, required: true },
+    code: { type: String, required: true },
+    channel: { type: String, enum: ['whatsapp', 'telegram', 'email'], required: true },
+    expiresAt: { type: Date, required: true },
+    verified: { type: Boolean, default: false },
+}, { timestamps: true });
+
+// Auto-delete expired OTPs
+otpSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+otpSchema.index({ phone: 1 });
+
+module.exports = mongoose.model('Otp', otpSchema);
